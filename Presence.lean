@@ -11,3 +11,6 @@ import Presence.Reason
 import Presence.FromExperience
 import Presence.Selection
 import Presence.Evidence
+import Presence.Intrinsic
+import Presence.Orientation
+import Presence.Combination

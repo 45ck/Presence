@@ -80,3 +80,5 @@ A different experiment is possible if observations include the results of applyi
 ## Scope
 
 All claims above use Lean's logic and the definitions in this repository. The negative result concerns what those premises entail. A theory of experience that independently supplied an output rule would need its own argument. The conditional constructions specify exactly which parts of that argument to examine.
+
+[Continue with the test that removes the privilege of the first occasion](ASYMMETRY.md).

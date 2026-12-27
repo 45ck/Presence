@@ -6,6 +6,16 @@ What can we derive from the claim that something appears? This Lean 4 project fo
 
 [Read the step-by-step derivation](DERIVATION.md) or [inspect the Lean proofs](Presence/FromExperience.lean).
 
+## Does experience have an intrinsic preference?
+
+[Follow the asymmetry argument step by step](ASYMMETRY.md). Suppose the record says A alone, B alone, then both. Exchanging A and B only reorders the first two occasions. If order is incidental, the first-solo convention has no basis for preferring either one.
+
+- [Intrinsic](Presence/Intrinsic.lean) proves a precise boundary for finite records with multiplicities. A universal gate can be selected independently of occasion order and compatibly with exchanging the two labels exactly when the two solo counts differ.
+- [Orientation](Presence/Orientation.lean) proves that even on an unbalanced record, **all 16 tables** remain attainable as the rule varies. The ability to select a gate leaves its behaviour open.
+- [Combination](Presence/Combination.lean) grants a preferred quality outright. Two rules can favour it on mixed inputs, use both inputs and still disagree on every repeated pair. Once each input genuinely affects the result, the flip law alone would suffice for universality.
+
+These conclusions depend on the representation. They leave open how an actual conscious experience is structured.
+
 ## Can experience force either law?
 
 **Neither law follows from the observations alone.** Even when an output has to be present alongside its inputs, one fixed record supports all four possible combinations of obeying or violating the two laws. Lean checks this counterexample in `all_four`.
@@ -88,13 +98,13 @@ lake env lean Audit.lean
 
 [Checks.lean](Checks.lean) includes positive and negative cases, a compiled majority circuit using each universal gate, and arithmetic checks. It prints the Lean axiom dependencies of selected results. An empty list of axioms does not erase a theorem's hypotheses or the use of Lean's rules.
 
-[Audit.lean](Audit.lean) lists all 99 public theorems in this version. Lean 4.19 reported 59 with no axiom dependencies, 16 using only propositional extensionality (`propext`), 4 using only quotient soundness (`Quot.sound`), and 20 using both. The two-law characterisation uses both. The source declares no new axioms and contains no unfinished proofs. The trace models and the recursion principle are visible in the theorem statements and definitions.
+[Audit.lean](Audit.lean) lists all 127 public theorems in this version. Lean 4.19 reported 66 with no axiom dependencies, 19 using only propositional extensionality (`propext`), 4 using only quotient soundness (`Quot.sound`), and 38 using both. The two-law characterisation uses both. No public theorem depends on classical choice. The source declares no new axioms and contains no unfinished proofs. The trace models and the recursion principle are visible in the theorem statements and definitions.
 
 ## Limits and contributions
 
 These proofs concern specified models. They leave open whether actual experience supplies additional structure, whether particular logical rules have independent justification, and what a minimum foundation for mathematics would require.
 
-A useful extension would specify an independently motivated link between an observation and an operation, then test it against the counterexamples in [the derivation](DERIVATION.md). Contributions should identify any new premises, include a checked example in `Checks.lean`, and list new public theorems in `Audit.lean`.
+A useful extension would explain why a genuine combination should reverse a repeated input and test that account against the [keep-or-flip example](ASYMMETRY.md#4-grant-the-asymmetry-outright). Contributions should identify any new premises, include a checked example in `Checks.lean`, and list new public theorems in `Audit.lean`.
 
 ## Licence
 

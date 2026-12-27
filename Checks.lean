@@ -89,3 +89,47 @@ example : ¬ Forces diagonals Universal := missing_row diagonals false true rfl
 #print axioms Presence.FromExperience.neutral_universal_iff
 #print axioms Presence.FromExperience.finite_selection_iff
 #print axioms Presence.Evidence.forces_universal_iff
+
+-- No first index. A record can pass the earlier ordered test and fail here.
+section
+open Presence.Intrinsic
+example : ¬ ∃ read, IgnoresOrder read ∧ RenamesAt read balancedExample ∧
+    Universal (read balancedExample) :=
+  fun h => ordered_is_weaker.2.2 ((selection_iff _).mp h)
+
+example : ¬ Unbalanced [] := fun h => h (.refl _)
+example : ¬ Unbalanced [both, onlyOne, both, onlyZero] :=
+  fun h => h ((balanced_iff _).mpr rfl)
+example : Unbalanced [onlyOne, both, onlyZero, onlyOne] :=
+  (unbalanced_iff _).mpr (by decide)
+example : Unbalanced [onlyZero] := (unbalanced_iff _).mpr (by decide)
+
+-- Reordering preserves the preferred value. Exchanging labels changes it.
+#guard heavier [onlyOne, both, onlyZero, onlyOne]
+#guard heavier [onlyZero, onlyOne, onlyOne, both]
+#guard !(heavier [onlyOne, onlyZero, onlyZero, both])
+#guard heavier [(false,false), onlyOne, both]
+#guard !(heavier [onlyZero])
+
+-- With the very same preferred value the mixed cases agree and the
+-- repeated cases disagree. Both gates use both input positions.
+example : UsesBoth (retain true) ∧ UsesBoth (marked true) := by
+  unfold UsesBoth
+  decide
+#guard (byCount [onlyOne] false true) == (keepByCount [onlyOne] false true)
+#guard (byCount [onlyOne] true false) == (keepByCount [onlyOne] true false)
+#guard (byCount [onlyOne] false false) != (keepByCount [onlyOne] false false)
+#guard (byCount [onlyOne] true true) != (keepByCount [onlyOne] true true)
+example : UsesBoth (directed false) ∧ ¬OrderFree (directed false) :=
+  ⟨(directed_counterexample false).1, (directed_counterexample false).2.1⟩
+example : ¬ UsesBoth (fun a _ => !a) := by
+  unfold UsesBoth
+  decide
+
+#print axioms Presence.Intrinsic.selection_iff
+#print axioms Presence.Intrinsic.any_table
+#print axioms Presence.Intrinsic.no_record_forces_both
+#print axioms Presence.Intrinsic.universal_iff_flips_and_uses_both
+#print axioms Presence.Intrinsic.same_anchor_opposite_diagonals
+#print axioms Presence.Intrinsic.observed_neutral_impossible
+end
