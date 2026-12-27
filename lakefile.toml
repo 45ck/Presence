@@ -1,0 +1,6 @@
+name = "Presence"
+version = "0.1.0"
+defaultTargets = ["Presence"]
+
+[[lean_lib]]
+name = "Presence"
