@@ -52,3 +52,40 @@ open Presence.Arithmetic
 #print axioms Presence.Counting.Recursor.induction_rule
 #print axioms Presence.Arithmetic.add_value
 #print axioms Presence.Reason.sound
+
+-- The four combinations of the gate laws are compatible with the same record.
+open Presence.FromExperience Presence.Evidence
+example (f s : Bool) : ∃ g, Observed full g ∧
+    (Flips g ↔ f = true) ∧ (OrderFree g ↔ s = true) := all_four f s
+
+-- Chronology and a first-singleton convention supply a concrete reference.
+#guard firstSolo [] == none
+#guard firstSolo [(false,false), (true,true)] == none
+#guard firstSolo [(true,true), (true,false), (false,true)] == some false
+#guard firstSolo [(false,true), (true,false)] == some true
+#guard fromRecord [(true,false)] false true == false
+#guard fromRecord [(false,true)] false true == true
+
+-- Partial measurements can settle one law while leaving the other open.
+def diagonals : DataTable := fun a b => if a == b then some (!a) else none
+def mixedOnly : DataTable := fun a b => if a == b then none else some true
+example : Forces diagonals Flips := (forces_flip_iff _).mpr ⟨rfl, rfl⟩
+example : ¬ Forces diagonals OrderFree := by
+  intro h
+  obtain ⟨_, h₁, _⟩ := (forces_order_iff _).mp h
+  contradiction
+example : Forces mixedOnly OrderFree := (forces_order_iff _).mpr ⟨true, rfl, rfl⟩
+example : ¬ Forces mixedOnly Flips := by
+  intro h
+  have wrong := ((forces_flip_iff _).mp h).1
+  contradiction
+example : Forces (fun a b => some (nandGate a b)) Universal :=
+  (forces_universal_iff _).mpr ⟨rfl, rfl, true, rfl, rfl⟩
+example : Forces (fun a b => some (norGate a b)) Universal :=
+  (forces_universal_iff _).mpr ⟨rfl, rfl, false, rfl, rfl⟩
+example : ¬ Forces diagonals Universal := missing_row diagonals false true rfl
+
+#print axioms Presence.FromExperience.all_four
+#print axioms Presence.FromExperience.neutral_universal_iff
+#print axioms Presence.FromExperience.finite_selection_iff
+#print axioms Presence.Evidence.forces_universal_iff

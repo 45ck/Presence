@@ -4,6 +4,18 @@ What can we derive from the claim that something appears? This Lean 4 project fo
 
 **The short answer** is that a record can contain a contrast, a repetition and a pair of qualities without selecting a rule for combining inputs. Once we ask for a particular kind of Boolean rule, two simple laws characterise exactly which rules are universal.
 
+[Read the step-by-step derivation](DERIVATION.md) or [inspect the Lean proofs](Presence/FromExperience.lean).
+
+## Can experience force either law?
+
+**Neither law follows from the observations alone.** Even when an output has to be present alongside its inputs, one fixed record supports all four possible combinations of obeying or violating the two laws. Lean checks this counterexample in `all_four`.
+
+There is a second obstruction. When both qualities occur at every index, exchanging their labels leaves the record unchanged. A rule that respects this exchange must reverse its answer on a mixed pair. A rule that ignores input order must keep that answer. No bit does both.
+
+- [FromExperience](Presence/FromExperience.lean) separates the observations from two extra rules, one about ignoring positions and one about choosing absent values.
+- [Selection](Presence/Selection.lean) proves when a finite ordered record lets us choose a universal gate without preferring a label. It includes a constructive selection algorithm.
+- [Evidence](Presence/Evidence.lean) proves exactly which input-output observations force each law for a fixed deterministic gate. If even one row is missing, universality is underdetermined or ruled out.
+
 ## Start with the two laws
 
 Take two values, written 0 and 1. Build finite expressions by feeding inputs into one binary operation, reusing an input or an earlier expression wherever needed. No constant leaves are supplied. Universal means that every Boolean function of any positive finite number of inputs has an expression.
@@ -46,7 +58,7 @@ The theorem `same_evidence_different_power` uses **the very same trace** with al
 
 For a single marked value `m`, compare the entire input pair with `(m,m)`. Return the other value on a match and `m` otherwise. Marking 1 gives NAND. Marking 0 gives NOR. Lean checks both constructions.
 
-This spends two resources explicitly. We choose a reference value and compare **whole pairs** in one step. Equality of pairs requires both coordinates to match. Treating that as a primitive already gives us more power than comparing individual bits.
+This construction requires two choices. We choose a reference value and compare **whole pairs** in one step. Equality of pairs requires both coordinates to match. Treating that as a primitive already gives us more power than comparing individual bits.
 
 [Comparison](Presence/Comparison.lean) proves that even with both constants, negation, arbitrary reuse and unlimited finite nesting, bitwise "different?" tests cannot express AND. The proof tracks what happens when the second bit changes. Every such expression either flips on both rows or stays fixed on both. AND changes on only one row.
 
@@ -76,10 +88,14 @@ lake env lean Audit.lean
 
 [Checks.lean](Checks.lean) includes positive and negative cases, a compiled majority circuit using each universal gate, and arithmetic checks. It prints the Lean axiom dependencies of selected results. An empty list of axioms does not erase a theorem's hypotheses or the use of Lean's rules.
 
-[Audit.lean](Audit.lean) lists all 78 public theorems in this version. Lean 4.19 reported 50 with no axiom dependencies, 11 using only propositional extensionality (`propext`), 4 using only quotient soundness (`Quot.sound`), and 13 using both. The two-law characterisation uses both. The source declares no new axioms and contains no unfinished proofs. The trace models and the recursion principle are visible in the theorem statements and definitions.
+[Audit.lean](Audit.lean) lists all 99 public theorems in this version. Lean 4.19 reported 59 with no axiom dependencies, 16 using only propositional extensionality (`propext`), 4 using only quotient soundness (`Quot.sound`), and 20 using both. The two-law characterisation uses both. The source declares no new axioms and contains no unfinished proofs. The trace models and the recursion principle are visible in the theorem statements and definitions.
 
-## Where a stronger claim would need work
+## Limits and contributions
 
-To infer a universal operation from an episode, specify how observations constrain the output on **mixed** pairs and why a repeated pair must flip. A candidate account should derive both laws using an independently motivated observation or construction. Simply assuming the two laws settles the algebra while leaving the philosophical question open.
+These proofs concern specified models. They leave open whether actual experience supplies additional structure, whether particular logical rules have independent justification, and what a minimum foundation for mathematics would require.
 
-The project formalises selected arguments from the investigation. It does not establish a theory of consciousness, an assumption-free justification of logic, or a minimum foundation for all of mathematics.
+A useful extension would specify an independently motivated link between an observation and an operation, then test it against the counterexamples in [the derivation](DERIVATION.md). Contributions should identify any new premises, include a checked example in `Checks.lean`, and list new public theorems in `Audit.lean`.
+
+## Licence
+
+[MIT](LICENSE)

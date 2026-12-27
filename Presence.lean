@@ -8,3 +8,6 @@ import Presence.Comparison
 import Presence.Boundary
 import Presence.Arithmetic
 import Presence.Reason
+import Presence.FromExperience
+import Presence.Selection
+import Presence.Evidence
