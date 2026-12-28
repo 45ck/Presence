@@ -6,6 +6,13 @@ What can we derive from the claim that something appears? This Lean 4 project fo
 
 [Read the step-by-step derivation](DERIVATION.md) or [inspect the Lean proofs](Presence/FromExperience.lean).
 
+## Must combining a value with itself reverse it?
+
+**No.** A pair is a new event in the [pairing model](Presence/Occurrence.lean). AND and NAND can agree on every original observation, use the exact same pairs and disagree about the quality of every repeated pair. [Work through the argument](FLIP.md).
+
+- [Diagonal](Presence/Diagonal.lean) proves an exact test on two values. Write `d(x) = g(x,x)`. The rule flips both values exactly when it changes at least one and `d(d(x)) = x` for each starting value. AND passes only the restoration test. XOR passes only the change test.
+- [Grouping](Presence/Grouping.lean) shows that if parentheses never affect the result, self-combination cannot always give a different value that reverses back on the next round. This holds for any nonempty set of values.
+
 ## Does experience have an intrinsic preference?
 
 [Follow the asymmetry argument step by step](ASYMMETRY.md). Suppose the record says A alone, B alone, then both. Exchanging A and B only reorders the first two occasions. If order is incidental, the first-solo convention has no basis for preferring either one.
@@ -98,13 +105,13 @@ lake env lean Audit.lean
 
 [Checks.lean](Checks.lean) includes positive and negative cases, a compiled majority circuit using each universal gate, and arithmetic checks. It prints the Lean axiom dependencies of selected results. An empty list of axioms does not erase a theorem's hypotheses or the use of Lean's rules.
 
-[Audit.lean](Audit.lean) lists all 127 public theorems in this version. Lean 4.19 reported 66 with no axiom dependencies, 19 using only propositional extensionality (`propext`), 4 using only quotient soundness (`Quot.sound`), and 38 using both. The two-law characterisation uses both. No public theorem depends on classical choice. The source declares no new axioms and contains no unfinished proofs. The trace models and the recursion principle are visible in the theorem statements and definitions.
+[Audit.lean](Audit.lean) lists all 145 public theorems in this version. Lean 4.19 reported 83 with no axiom dependencies, 19 using only propositional extensionality (`propext`), 4 using only quotient soundness (`Quot.sound`), and 39 using both. The two-law characterisation uses both. No public theorem depends on classical choice. The source declares no new axioms and contains no unfinished proofs. The trace models and the recursion principle are visible in the theorem statements and definitions.
 
 ## Limits and contributions
 
 These proofs concern specified models. They leave open whether actual experience supplies additional structure, whether particular logical rules have independent justification, and what a minimum foundation for mathematics would require.
 
-A useful extension would explain why a genuine combination should reverse a repeated input and test that account against the [keep-or-flip example](ASYMMETRY.md#4-grant-the-asymmetry-outright). Contributions should identify any new premises, include a checked example in `Checks.lean`, and list new public theorems in `Audit.lean`.
+A useful extension would identify an independently observable process that changes at least one quality and restores each starting quality on its second application. The [pairing example](FLIP.md#2-give-the-argument-from-novelty-its-strongest-chance) explains why a new occurrence by itself cannot do that work. Contributions should identify any new premises, include a checked example in `Checks.lean`, and list new public theorems in `Audit.lean`.
 
 ## Licence
 

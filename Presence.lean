@@ -14,3 +14,6 @@ import Presence.Evidence
 import Presence.Intrinsic
 import Presence.Orientation
 import Presence.Combination
+import Presence.Diagonal
+import Presence.Occurrence
+import Presence.Grouping

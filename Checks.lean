@@ -133,3 +133,57 @@ example : ¬ UsesBoth (fun a _ => !a) := by
 #print axioms Presence.Intrinsic.same_anchor_opposite_diagonals
 #print axioms Presence.Intrinsic.observed_neutral_impossible
 end
+
+section
+open Presence.Diagonal Presence.Occurrence Presence.Grouping
+
+-- Different occurrences of the same quality, then one occurrence reused.
+example : Event.leaf false ≠ Event.leaf true := by
+  intro h
+  cases h
+example : read (fun _ : Bool => true) Bool.and (.pair (.leaf false) (.leaf true)) = true ∧
+    read (fun _ : Bool => true) nandGate (.pair (.leaf false) (.leaf true)) = false :=
+  ⟨rfl, rfl⟩
+example : read id Bool.and (.pair (.leaf false) (.leaf false)) = false ∧
+    read id nandGate (.pair (.leaf false) (.leaf false)) = true := ⟨rfl, rfl⟩
+
+-- Start with a composite event. Its value is restored, its tree grows.
+example :
+    let e := Event.pair (.leaf true) (.leaf false)
+    let t := Event.pair e e
+    Event.pair t t ≠ e ∧ read id nandGate (.pair t t) = read id nandGate e :=
+  restored_quality_new_event id nandGate (by unfold Flips; decide) _
+
+-- With a single observed quality, preserving co-presence is a real restriction.
+example : Observed (I := Unit) ⟨fun _ q => q = false⟩ Bool.and :=
+  (every_trace_admits_and _).1
+example : ¬Observed (I := Unit) ⟨fun _ q => q = false⟩ nandGate :=
+  fun h => Bool.false_ne_true (h () false false rfl rfl).symm
+example : ∀ (I : Type) (e : Trace I Bool), Observed e Bool.or :=
+  (observed_everywhere_iff _).mpr (by decide)
+
+-- Reversal needs both tests. For NAND and NOR they hold together.
+example : Restores Bool.and ∧ ¬ChangesSome Bool.and :=
+  by unfold Restores ChangesSome; decide
+example : ChangesSome Bool.xor ∧ ¬Restores Bool.xor :=
+  by unfold ChangesSome Restores; decide
+example (m : Bool) : Restores (marked m) ∧ ChangesSome (marked m) :=
+  (flips_iff_restores_and_changes _).mp ((universal_iff_two_laws _).mp
+    (marked_universal m)).1
+example : Regroups Bool.and := by unfold Regroups; decide
+example : ¬ Regroups nandGate := flip_precludes_regrouping _ (by unfold Flips; decide)
+example : ¬ Regroups norGate := flip_precludes_regrouping _ (by unfold Flips; decide)
+-- A larger alphabet with a fixed-point-free opposite.
+example (op : Bool × Bool → Bool × Bool → Bool × Bool)
+    (h : ∀ x, op x x = (!x.1, x.2)) : ¬ Regroups op := by
+  apply opposite_precludes_regrouping op (false, false) (fun x => (!x.1, x.2)) _ _ h
+  · rintro ⟨a, b⟩; cases a <;> rfl
+  · rintro ⟨a, b⟩ eq
+    have bad : (!a) = a := congrArg Prod.fst eq
+    cases a <;> contradiction
+
+#print axioms Presence.Occurrence.trace_counterexample
+#print axioms Presence.Diagonal.flips_iff_restores_and_changes
+#print axioms Presence.Diagonal.observed_everywhere_iff
+#print axioms Presence.Grouping.opposite_precludes_regrouping
+end

@@ -84,4 +84,6 @@ This last obstruction is conditional. A gate that produces a new result need not
 
 Even a genuinely preferred side does not explain **why two matching inputs should produce their opposite**. For a Boolean operation that really uses both inputs, proving that one further principle would suffice. The examples above prevent us from silently importing it through the word “asymmetry.”
 
+The [next argument](FLIP.md) tests whether creating a new pair requires a change of quality and isolates two conditions that would imply reversal.
+
 To reproduce the checks, follow the [build instructions](README.md#check-it-locally). The [test cases](Checks.lean) include a tied record, exchanged labels, reordered occasions, empty rows and distinct responses with the same preference.
