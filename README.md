@@ -6,6 +6,14 @@ What can we derive from the claim that something appears? This Lean 4 project fo
 
 [Read the step-by-step derivation](DERIVATION.md) or [inspect the Lean proofs](Presence/FromExperience.lean).
 
+## Are change and restoration intrinsic to experience?
+
+[Follow the argument from a present observation to a repeatable rule](CHANGE.md). A–A–A, B–A–A and A–B–A end with the same observation. Only the last shows a departure and return. Even that return leaves open what happens next.
+
+- [History](Presence/History.lean) holds the present fixed while varying the past or future. Any finite Boolean history has continuations that agree on the next change and disagree on the following return.
+- [Dynamics](Presence/Dynamics.lean) proves that on two values, one departure and eventual return forces alternation if equal values always have equal successors. If each step is self-combination under a fixed gate, the return is equivalent to the two tests below.
+- [Observation](Presence/Observation.lean) separates a return of the visible quality from a return of the underlying state. Even a deterministic process can show A–B–A–A.
+
 ## Must combining a value with itself reverse it?
 
 **No.** A pair is a new event in the [pairing model](Presence/Occurrence.lean). AND and NAND can agree on every original observation, use the exact same pairs and disagree about the quality of every repeated pair. [Work through the argument](FLIP.md).
@@ -105,13 +113,13 @@ lake env lean Audit.lean
 
 [Checks.lean](Checks.lean) includes positive and negative cases, a compiled majority circuit using each universal gate, and arithmetic checks. It prints the Lean axiom dependencies of selected results. An empty list of axioms does not erase a theorem's hypotheses or the use of Lean's rules.
 
-[Audit.lean](Audit.lean) lists all 145 public theorems in this version. Lean 4.19 reported 83 with no axiom dependencies, 19 using only propositional extensionality (`propext`), 4 using only quotient soundness (`Quot.sound`), and 39 using both. The two-law characterisation uses both. No public theorem depends on classical choice. The source declares no new axioms and contains no unfinished proofs. The trace models and the recursion principle are visible in the theorem statements and definitions.
+[Audit.lean](Audit.lean) lists all 168 public theorems in this version. Lean 4.19 reported 104 with no axiom dependencies, 19 using only propositional extensionality (`propext`), 4 using only quotient soundness (`Quot.sound`), and 41 using both. The two-law characterisation uses both. No public theorem depends on classical choice. The source declares no new axioms and contains no unfinished proofs. The trace models and the recursion principle are visible in the theorem statements and definitions.
 
 ## Limits and contributions
 
 These proofs concern specified models. They leave open whether actual experience supplies additional structure, whether particular logical rules have independent justification, and what a minimum foundation for mathematics would require.
 
-A useful extension would identify an independently observable process that changes at least one quality and restores each starting quality on its second application. The [pairing example](FLIP.md#2-give-the-argument-from-novelty-its-strongest-chance) explains why a new occurrence by itself cannot do that work. Contributions should identify any new premises, include a checked example in `Checks.lean`, and list new public theorems in `Audit.lean`.
+A useful extension would ask which features of a present experience could justify treating the current quality as sufficient to determine the next one. The [three-state example](CHANGE.md#3-test-what-one-actual-return-establishes) gives a case to test against. Contributions should identify any new premises, include a checked example in `Checks.lean`, and list new public theorems in `Audit.lean`.
 
 ## Licence
 

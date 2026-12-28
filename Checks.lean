@@ -187,3 +187,68 @@ example (op : Bool × Bool → Bool × Bool → Bool × Bool)
 #print axioms Presence.Diagonal.observed_everywhere_iff
 #print axioms Presence.Grouping.opposite_precludes_regrouping
 end
+
+section
+open Presence.History Presence.Dynamics Presence.Diagonal Presence.Observation
+
+-- All three original observational features can persist unchanged.
+example : (stay full 0).Profile true true true ∧ ¬ Changes (stay full) :=
+  ⟨full_profile, stay_unchanged _⟩
+example : ¬ Returns (stay false) :=
+  fun r => stay_unchanged _ (return_requires_change r)
+example : Changes (depart true false) ∧ ¬ Returns (depart true false) :=
+  ⟨⟨0, by decide⟩, depart_never_returns _ _⟩
+example : Returns (visit true false) := ⟨0, 2, by decide, by decide, rfl⟩
+
+-- The same readings are compatible with both a universal gate and a
+-- gate that ignores one position. The diagonal alone cannot tell.
+example : Driven lamp nandGate ∧ Driven lamp (fun x _ => !x) := by
+  refine ⟨?_, fun _ => rfl⟩
+  intro n
+  change (!(lamp n)) = nandGate (lamp n) (lamp n)
+  cases lamp n <;> rfl
+example : Universal nandGate := by
+  apply (universal_iff_return_and_both (s := lamp) (g := nandGate) ?_).mpr
+  · exact ⟨⟨0, 2, by decide, by decide, rfl⟩, by unfold Intrinsic.UsesBoth; decide⟩
+  · intro n
+    change (!(lamp n)) = nandGate (lamp n) (lamp n)
+    cases lamp n <;> rfl
+example : ¬ Universal (fun x _ => !x) := by
+  intro u
+  have both := ((universal_iff_return_and_both
+    (s := lamp) (g := fun x _ => !x) (fun _ => rfl)).mp u).2
+  obtain ⟨x, diff⟩ := both.2
+  exact diff rfl
+
+-- A-B-A-A is an actual return but refutes a fixed visible successor.
+example : Returns (light ∘ path) ∧ ¬ SameSuccessor (light ∘ path) :=
+  ⟨⟨0, 2, by decide, by decide, rfl⟩, fun h => Bool.false_ne_true (h 2 0 rfl)⟩
+example : ¬ ReflectsReturn light :=
+  fun h => (show Phase.finish ≠ Phase.start by intro eq; cases eq)
+    (h .start .middle .finish Bool.false_ne_true rfl)
+example : ReflectsReturn (id : Bool → Bool) := fun _ _ _ _ eq => eq
+
+-- With a third possible quality, even a deterministic return need not
+-- restore the starting quality in two steps.
+def rotatePhase : Phase → Phase
+  | .start => .middle
+  | .middle => .finish
+  | .finish => .start
+
+def cyclePhase : Nat → Phase
+  | 0 => .start
+  | n + 1 => rotatePhase (cyclePhase n)
+
+example : SameSuccessor cyclePhase ∧ Returns cyclePhase ∧ cyclePhase 2 ≠ cyclePhase 0 := by
+  refine ⟨fun _ _ eq => congrArg rotatePhase eq, ⟨0, 3, by decide, ?_, rfl⟩, ?_⟩
+  · intro eq; cases eq
+  · intro eq; cases eq
+
+#print axioms Presence.History.present_only
+#print axioms Presence.History.same_prefix_opposite_futures
+#print axioms Presence.Dynamics.return_iff_alternates
+#print axioms Presence.Dynamics.return_iff_tests
+#print axioms Presence.Dynamics.indistinguishable_constant_run
+#print axioms Presence.Observation.reflects_return_iff
+#print axioms Presence.Observation.visible_return_without_visible_rule
+end

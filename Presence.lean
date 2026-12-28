@@ -17,3 +17,6 @@ import Presence.Combination
 import Presence.Diagonal
 import Presence.Occurrence
 import Presence.Grouping
+import Presence.History
+import Presence.Dynamics
+import Presence.Observation

@@ -89,4 +89,6 @@ The record alone leaves the rule open. If we observe an actual transformation, w
 
 Lean checks implications and counterexamples in the stated models using its own logic. It cannot certify that these models exhaust conscious experience or derive the rules of proof from the occurrence of experience.
 
+The [next argument](CHANGE.md) asks whether change and restoration themselves are given in experience, and when an observed return would settle both tests.
+
 See the [build instructions](README.md#check-it-locally), [worked examples](Checks.lean) and [axiom audit](Audit.lean).
