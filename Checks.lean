@@ -304,3 +304,22 @@ example : ¬ Resolves (keep (fun p : Bool × Bool => staffing p.1)
 #print axioms Presence.Revision.one_bit_fails
 #print axioms Presence.Revision.two_questions_iff
 end
+
+section
+open Presence.Purpose Presence.Purpose.Fan
+
+-- The first negative response terminates the interview immediately.
+#guard run fan .timer diagnose == ([Trial.overtime], false)
+#guard run fan .lamp diagnose == ([Trial.overtime, Trial.falseAlarm], false)
+#guard run fan .cool diagnose == ([Trial.overtime, Trial.falseAlarm], true)
+
+-- The additional rival follows the same path and gets a false positive.
+#guard run humidFan none diagnose == run humidFan (some .cool) diagnose
+#guard dryBusy none != dryBusy (some .cool)
+example : ¬ Correct humidFan diagnose reallyCooling :=
+  fun h => humidity_obstruction ⟨diagnose, h⟩
+
+#print axioms Presence.Purpose.forced
+#print axioms Presence.Purpose.Fan.both_needed
+#print axioms Presence.Purpose.Fan.humidity_obstruction
+end

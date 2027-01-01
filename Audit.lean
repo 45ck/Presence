@@ -177,3 +177,12 @@ import Presence
 #print axioms Presence.Revision.one_bit_fails
 #print axioms Presence.Revision.two_questions_iff
 #print axioms Presence.Revision.two_bits_suffice
+#print axioms Presence.Purpose.same_path
+#print axioms Presence.Purpose.separating_test
+#print axioms Presence.Purpose.forced
+#print axioms Presence.Purpose.indistinguishable
+#print axioms Presence.Purpose.Fan.ordinary_ambiguous
+#print axioms Presence.Purpose.Fan.diagnose_correct
+#print axioms Presence.Purpose.Fan.both_needed
+#print axioms Presence.Purpose.Fan.humidity_obstruction
+#print axioms Presence.Purpose.Fan.dry_repair

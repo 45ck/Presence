@@ -22,6 +22,16 @@ Suppose we can still see the third reading. The histories `000`, `100` and `010`
 
 [Checks](Checks.lean) also tests a household with two workers, one shift and exactly one eligible carer. The answer to “Can someone work?” stays the same when the carer's identity changes. The answer to “Who can work while the carer stays home?” changes. Even a blank report settles this if it arrives exactly when A is the carer. If delivery can fail for either carer, even a report naming the carer cannot guarantee an answer. These are consequences of the specified reporting rules.
 
+## Does observing an action identify its purpose?
+
+A fan runs during hot, busy hours when a warning lamp is on. At other times the room is cool, the lamp is off and the fan stops. Three control rules explain the same record. The fan could follow temperature, the lamp or a timer.
+
+[Purpose](Presence/Purpose.lean) separates these rules by changing the conditions. A hot room with the lamp still on after hours tests the timer. A false alarm in a cool room after hours tests the lamp. Both experiments are necessary on the temperature rule's path through **any correct finite interview** using this menu. The timer path can stop after one question.
+
+Now allow a rule that responds to humidity. If humidity tracks temperature in every available experiment, even an adaptive interviewer cannot tell the two rules apart. Keeping the room hot and busy while drying it separates them in the extended model.
+
+These results assume fixed deterministic responses and the specified rival rules. They identify which input a controller follows within that model. A person's motives require separate evidence.
+
 ## Must combining a value with itself reverse it?
 
 **No.** A pair is a new event in the [pairing model](Presence/Occurrence.lean). AND and NAND can agree on every original observation, use the exact same pairs and disagree about the quality of every repeated pair. [Work through the argument](FLIP.md).
@@ -121,7 +131,7 @@ lake env lean Audit.lean
 
 [Checks.lean](Checks.lean) includes positive and negative cases, a compiled majority circuit using each universal gate, and arithmetic checks. It prints the Lean axiom dependencies of selected results. An empty list of axioms does not erase a theorem's hypotheses or the use of Lean's rules.
 
-[Audit.lean](Audit.lean) lists all 178 public theorems in this version. Lean 4.19 reported 109 with no axiom dependencies, 24 using only propositional extensionality (`propext`), 4 using only quotient soundness (`Quot.sound`), and 41 using both. The two-law characterisation uses both. No public theorem depends on classical choice. The source declares no new axioms and contains no unfinished proofs. The trace models and the recursion principle are visible in the theorem statements and definitions.
+[Audit.lean](Audit.lean) lists all 187 public theorems in this version. Lean 4.19 reported 118 with no axiom dependencies, 24 using only propositional extensionality (`propext`), 4 using only quotient soundness (`Quot.sound`), and 41 using both. The two-law characterisation uses both. No public theorem depends on classical choice. The source declares no new axioms and contains no unfinished proofs. The trace models and the recursion principle are visible in the theorem statements and definitions.
 
 ## Limits and contributions
 
