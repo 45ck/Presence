@@ -167,3 +167,13 @@ import Presence
 #print axioms Presence.Observation.visible_successor
 #print axioms Presence.Observation.visible_return_without_visible_rule
 #print axioms Presence.Observation.alternation_without_state_return
+#print axioms Presence.Revision.resolves_iff
+#print axioms Presence.Revision.resolves_bit_iff
+#print axioms Presence.Revision.repair_iff
+#print axioms Presence.Revision.bit_partition
+#print axioms Presence.Revision.blank_iff
+#print axioms Presence.Revision.arbitrary_loss_iff
+#print axioms Presence.Revision.known_question
+#print axioms Presence.Revision.one_bit_fails
+#print axioms Presence.Revision.two_questions_iff
+#print axioms Presence.Revision.two_bits_suffice

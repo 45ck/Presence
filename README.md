@@ -14,6 +14,14 @@ What can we derive from the claim that something appears? This Lean 4 project fo
 - [Dynamics](Presence/Dynamics.lean) proves that on two values, one departure and eventual return forces alternation if equal values always have equal successors. If each step is self-combination under a fixed gate, the return is equivalent to the two tests below.
 - [Observation](Presence/Observation.lean) separates a return of the visible quality from a return of the underlying state. Even a deterministic process can show A–B–A–A.
 
+## How much of a history should we keep?
+
+Suppose we can still see the third reading. The histories `000`, `100` and `010` agree on that reading and can agree forever after it. If we know in advance which earlier reading someone will ask for, we can save that one bit. If they may choose either question later, **one extra bit cannot guarantee both answers**. To recover the first reading it must distinguish `100` from each of the other two histories. That leaves `000` and `010` with the same bit, although their middle readings differ.
+
+[Revision](Presence/Revision.lean) proves this for every Boolean summary of a stream. Keeping the first and middle readings suffices for every Boolean question about the three readings. We assume exact answers, a fixed record, no later access to the past and no constraints on how an extra bit is computed. The lower bound relies on the three histories being possible.
+
+[Checks](Checks.lean) also tests a household with two workers, one shift and exactly one eligible carer. The answer to “Can someone work?” stays the same when the carer's identity changes. The answer to “Who can work while the carer stays home?” changes. Even a blank report settles this if it arrives exactly when A is the carer. If delivery can fail for either carer, even a report naming the carer cannot guarantee an answer. These are consequences of the specified reporting rules.
+
 ## Must combining a value with itself reverse it?
 
 **No.** A pair is a new event in the [pairing model](Presence/Occurrence.lean). AND and NAND can agree on every original observation, use the exact same pairs and disagree about the quality of every repeated pair. [Work through the argument](FLIP.md).
@@ -113,7 +121,7 @@ lake env lean Audit.lean
 
 [Checks.lean](Checks.lean) includes positive and negative cases, a compiled majority circuit using each universal gate, and arithmetic checks. It prints the Lean axiom dependencies of selected results. An empty list of axioms does not erase a theorem's hypotheses or the use of Lean's rules.
 
-[Audit.lean](Audit.lean) lists all 168 public theorems in this version. Lean 4.19 reported 104 with no axiom dependencies, 19 using only propositional extensionality (`propext`), 4 using only quotient soundness (`Quot.sound`), and 41 using both. The two-law characterisation uses both. No public theorem depends on classical choice. The source declares no new axioms and contains no unfinished proofs. The trace models and the recursion principle are visible in the theorem statements and definitions.
+[Audit.lean](Audit.lean) lists all 178 public theorems in this version. Lean 4.19 reported 109 with no axiom dependencies, 24 using only propositional extensionality (`propext`), 4 using only quotient soundness (`Quot.sound`), and 41 using both. The two-law characterisation uses both. No public theorem depends on classical choice. The source declares no new axioms and contains no unfinished proofs. The trace models and the recursion principle are visible in the theorem statements and definitions.
 
 ## Limits and contributions
 

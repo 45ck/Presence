@@ -252,3 +252,55 @@ example : SameSuccessor cyclePhase ∧ Returns cyclePhase ∧ cyclePhase 2 ≠ c
 #print axioms Presence.Observation.reflects_return_iff
 #print axioms Presence.Observation.visible_return_without_visible_rule
 end
+
+section
+open Presence.Revision Presence.History
+-- All three records end in 0. Knowing the first bit leaves the
+-- middle question open, even with unrestricted decoding.
+example : Resolves (keep now first) first := known_question _ _
+example : ¬ Resolves (keep now first) middle :=
+  fun h => one_bit_fails first ⟨known_question _ _, h⟩
+
+-- Remembering whether the first value differs from the present
+-- also works. A bit may use opposite conventions in different groups.
+example : Resolves (keep now (fun s => first s ^^ now s)) first := by
+  apply (repair_iff _ _ _).mpr
+  intro x y same diff
+  change (first x ^^ now x) ≠ (first y ^^ now y)
+  rw [same]
+  exact (show ∀ a b c : Bool, a ≠ b → (a ^^ c) ≠ (b ^^ c) by decide) _ _ _ diff
+
+-- Did a change occur on each of the first two transitions?
+example : Resolves (keep now (keep first middle))
+    (fun s => (first s != middle s) && (middle s != now s)) :=
+  (two_questions_iff _).mp two_bits_suffice (fun a b c => (a != b) && (b != c))
+
+-- Household interpretation. Either worker can staff the one shift.
+-- Exactly one can provide care. True means A and false means B.
+-- Everyone initially sees only that staffing is possible.
+def staffing : Bool → Bool := fun _ => true
+def dispatch (carer : Bool) : Bool := !carer
+
+example : Resolves staffing staffing := (resolves_bit_iff _ _).mpr (Inquiry.entails_refl _)
+example : ¬ Resolves staffing dispatch :=
+  fun h => (Ne.symm Bool.false_ne_true) ((resolves_iff _ _).mp h false true rfl)
+example : Resolves (keep staffing id) dispatch :=
+  (resolves_iff _ _).mpr fun _ _ eq => congrArg Bool.not (congrArg Prod.snd eq)
+
+-- The flag leaks the carer's identity even when no data is sent
+-- in the payload. Unrestricted delivery loss defeats a guarantee
+-- even if a delivered report names the correct carer.
+example : Resolves (keep staffing (report id (fun _ => ()))) dispatch := by
+  apply (blank_iff _ _ _).mpr
+  exact (resolves_iff _ _).mpr fun _ _ eq => congrArg Bool.not (congrArg Prod.snd eq)
+
+example : ¬ Resolves (keep (fun p : Bool × Bool => staffing p.1)
+    (report Prod.snd (fun p => p.1))) (fun p => dispatch p.1) := by
+  intro h
+  have unsupported := (arbitrary_loss_iff staffing id dispatch).mp h
+  exact (Ne.symm Bool.false_ne_true) ((resolves_iff _ _).mp unsupported false true rfl)
+
+#print axioms Presence.Revision.bit_partition
+#print axioms Presence.Revision.one_bit_fails
+#print axioms Presence.Revision.two_questions_iff
+end

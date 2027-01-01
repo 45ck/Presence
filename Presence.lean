@@ -20,3 +20,4 @@ import Presence.Grouping
 import Presence.History
 import Presence.Dynamics
 import Presence.Observation
+import Presence.Revision
