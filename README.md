@@ -101,6 +101,35 @@ This construction requires two choices. We choose a reference value and compare 
 | Does repeating a step give counting? | [Counting](Presence/Counting.lean) exhibits a two-state loop. With an explicit unique recursion principle for arbitrary label types, it derives injectivity, exclusion of the starting point, induction, addition and multiplication. It checks a concrete natural-number instance. |
 | What does a NAND adder establish? | [Arithmetic](Presence/Arithmetic.lean) proves the value of the output for any two finite little-endian lists, with unequal lengths, empty words and a final carry. The proof uses Lean's natural numbers and induction. |
 
+## Theories and assumptions
+
+Full entries with claim, scope, evidence and what would refute each are in [THEORIES.md](THEORIES.md).
+
+- T-01: Equivalence of universality of a two-input Boolean operation, under input-only finite composition, with the conjunction of negation on equal inputs and invariance under exchange of input positions (proved-under-premises)
+- T-02: Non-derivability of equal-input reversal or input-order invariance from a record of quality occurrences, even when every output is required to be an observed quality (proved-under-premises)
+- T-03: Impossibility of a label-exchange-equivariant universal Boolean operation on an observation record that is unchanged by exchanging the two quality labels (proved-under-premises)
+- T-04: Equivalence of the selectability of a universal operation, invariant to occasion order and equivariant to label exchange, with unequal multiplicities of the two single-quality occasions in a finite record (proved-under-premises)
+- T-05: Attainability of all sixteen binary Boolean tables at a fixed unbalanced record by readers that ignore occasion order and respect label exchange on every unbalanced record (proved-under-premises)
+- T-06: Equivalence of universality of a two-input Boolean operation with negation on equal inputs together with dependence of the output on each input (proved-under-premises)
+- T-07: Equivalence of negation on equal inputs with the conjunction of two-step restoration of every value and change of at least one value under Boolean self-combination (proved-under-premises)
+- T-08: Non-necessity of a change of quality when a structurally new pair event is formed from observed events (proved-under-premises)
+- T-09: Incompatibility of associativity with self-combination that equals a fixed-point-free involution on a nonempty set (proved-under-premises)
+- T-10: Necessity of observing all four input rows for recorded outputs of one deterministic two-input Boolean gate to force its universality (proved-under-premises)
+- T-11: Underdetermination of a future return by any present observation or finite observed prefix when no law restricts continuations (proved-under-premises)
+- T-12: Equivalence of any later return with strict alternation for two-valued streams in which equal values always have equal successors (proved-under-premises)
+- T-13: Equivalence of recovery of every state return from every visible departure and return with injectivity of the fixed observation map (proved-under-premises)
+- T-14: Inexpressibility of conjunction by finite compositions of exclusive-or, negation and both Boolean constants (proved-under-premises)
+- T-15: Derivability of natural-number structure, induction, addition and multiplication from a start value and a step with a unique recursion principle for every label type (proved-under-premises)
+- T-16: Correctness of list-recursive binary addition built from NAND bit cells for little-endian words of any two finite lengths (proved-under-premises)
+- T-17: Underdetermination of knowledge by shared occurrence, appearance and factivity, and of positive introspection by factivity of a manifestation operator (proved-under-premises)
+- T-18: Existence of a yes-or-no question outside an indexed catalogue of questions when the domain holds one reference case and one further case per index (proved-under-premises)
+- A-01: Soundness of the Lean 4.19.0 kernel, with propositional extensionality and quotient soundness, for every formal statement in Presence (untested)
+- A-02: Adequacy of a relation between indices and qualities as a representation of what an experienced record contains (untested)
+- A-03: Identifiability of one and the same quality across distinct indices and occasions (untested)
+- A-04: Restriction of qualities and outputs to exactly two values (untested)
+- A-05: Description of each observed combination or transition by one stable deterministic operation (untested)
+- A-06: Interchangeability of the two quality names, so that a rule must rename its output when its record and inputs are renamed (untested)
+
 ## Check it locally
 
 The repository pins Lean 4.19.0 and uses the bundled core library. It has no external Lake packages. With that toolchain available, run these commands from the repository root.
